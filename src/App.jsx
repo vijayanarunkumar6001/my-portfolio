@@ -23,7 +23,7 @@ function Hero() {
       <div className="actions">
         <a className="btn" href="#contact">Contact me</a>
         <a className="btn outline" href={resumeFile} download="Arun_Java_Developer_Resume.pdf">
-         Download Resume
+          Download Resume
         </a>
       </div>
     </section>
@@ -201,7 +201,7 @@ export default function App() {
           <img className="avatar" src="/profile.jpg" alt={profile.name} />
           <strong>{profile.name}</strong>
         </div>
-        <div>
+        <div className="nav-links">
           <a href="#skills">Skills</a>
           <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
