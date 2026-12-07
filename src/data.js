@@ -4,18 +4,20 @@ export const profile = {
   name: "Vijayan Arun Kumar",
   title: "Java Developer | Spring Boot",
   intro:
-    "Software Engineer with 3 years of experience in Java, Spring Boot, REST APIs, Hibernate/JPA and SQL, with strong skills in debugging, production support and root cause analysis.",
+    "Software Engineer with 3 years of experience in application development and production support, specializing in Java, Spring Boot, REST APIs, Hibernate/JPA, and SQL. Skilled in developing and troubleshooting applications, debugging complex issues, performing root cause analysis, and resolving production incidents. Strong understanding of backend development, database operations, and API integration, with a focus on delivering reliable, scalable, and efficient software solutions.",
   location: "Bengaluru, India",
   email: "elangoarunkumar132@gmail.com",
   linkedin: "https://linkedin.com/in/vijayan-arunkumar",
   github: "",
+  whatsapp: "918465863158",
+  phone: "+918465863158",
 };
 
 export const skillGroups = [
   { group: "Core Java", items: ["Java", "OOP", "Collections", "Streams API", "Exception Handling", "Multithreading"] },
   { group: "Backend", items: ["Spring Boot", "REST APIs", "Hibernate", "JPA", "Spring Security", "JWT"] },
   { group: "Database", items: ["MySQL", "MS SQL Server", "PostgreSQL (Basic)", "SQL Joins", "Subqueries", "Indexes"] },
-  { group: "Tools", items: ["Git", "GitHub", "Bitbucket", "Maven", "IntelliJ IDEA", "Postman", "Swagger", "Eclipse IDE"] },
+  { group: "Tools", items: ["Git", "GitHub", "Bitbucket", "Eclipse IDE", "IntelliJ IDEA", "Maven", "Postman", "Swagger"] },
   { group: "Practices", items: ["API Testing", "JUnit", "Debugging", "Root Cause Analysis", "Agile / Scrum"] },
   { group: "Additional", items: ["Docker", "CI/CD", "AWS", "Redis (Exposure)", "Kafka (Exposure)", "Progress OpenEdge/ABL"] },
 ];
@@ -34,7 +36,8 @@ export const iconZoom = {
   "Root Cause Analysis":1.5,
   "Agile / Scrum":1.2,
   "Progress OpenEdge/ABL":1.2,
-  "CI/CD":1.2
+  "CI/CD":1.2,
+  "REST APIs":1
   
 };
 // skill name -> image file name inside src/assets/icons
@@ -50,7 +53,8 @@ export const customIconFiles = {
   "Root Cause Analysis":"Root_Cause_Analysis.png",
   "Agile / Scrum":"Agile_Scrum.png",
   "Progress OpenEdge/ABL":"Progress_OpenEdge_ABL.png",
-  "CI/CD":"CI_CD.png"
+  "CI/CD":"CI_CD.png",
+  "REST APIs":"REST_APIs.png"
   
 
 };
@@ -101,13 +105,17 @@ export const experience = [
     company: "Socius IGB R&D, Bengaluru",
     period: "Apr 2023 – Mar 2026",
     points: [
-      "Worked with the Java Development Lead on backend tasks using Java, Spring Boot, REST APIs and SQL, including development, debugging and problem-solving.",
-      "Used MySQL and MS SQL Server for queries, data validation and investigating application issues.",
-      "Tested APIs with Postman, documented them with Swagger, and used Git, Bitbucket and Maven for version control and builds.",
-      "Collaborated with front-end developers to coordinate backend changes and provide API endpoints and data.",
-      "Independently handled development and production support for a client-assigned Progress OpenEdge/ABL application, from requirement analysis to issue resolution.",
-      "Investigated production issues, performed root cause analysis and supported performance improvements.",
-      "Automated recurring procedures with Windows Batch and Task Scheduler, and wrote technical documentation and handover materials.",
+      "Java backend development: worked alongside the Java Development Lead on assigned tasks, building and enhancing backend modules with Java, Spring Boot, JPA/Hibernate and MySQL, from understanding requirements through implementation, testing and delivery.",
+      "Spring Boot layered architecture: developed REST APIs using the Controller, Service and Repository layers, with Hibernate/JPA for entity mapping, relationships and database operations.",
+      "Database work: wrote SQL queries (joins, subqueries) on MySQL and MS SQL Server, validated API responses against database records, and investigated data discrepancies behind application issues.",
+      "Version control and builds: used Git and Bitbucket for branching, commits and code collaboration, and Maven for build automation and dependency management.",
+      "Dependencies and libraries: hands-on practice with key Spring Boot starters and libraries, including Spring Web, Spring Data JPA, Spring Security, the MySQL and SQL Server JDBC drivers, Validation, Lombok, JUnit, and Swagger/OpenAPI for API documentation.",
+      "Security: worked with Spring Security and JWT-based authentication to secure REST endpoints, with a foundation in OAuth 2.0 concepts.",
+      "API testing and documentation: tested and validated endpoints with Postman, and used Swagger to document and explore APIs.",
+      "Wider stack exposure: learned how Redis caching and Apache Kafka messaging support performance and communication between services, studied microservices architecture, and picked up React with HTML, CSS and JavaScript fundamentals to coordinate with front-end developers on API contracts and data.",
+      "Application support: handled client tickets from analysis to closure, including reproducing issues, root cause analysis (RCA), applying fixes, verifying them, and closing tickets with clear documentation.",
+      "Independent project ownership: individually owned a client application on the Progress OpenEdge/ABL platform, covering requirement analysis, development, enhancements, debugging, testing, issue resolution, user and module-level access management, and XML/JSON data handling.",
+      "Process automation: built an Excel Add-in that turns a manual task of a couple of hours into a single click, and scheduled recurring jobs with Windows Batch scripts and Task Scheduler so they run automatically at set times.",
     ],
   },
 ];
@@ -148,3 +156,7 @@ export const education = {
   year: "2022",
   score: "73%",
 };
+export const gallery = [
+  { file: "profile.jpg", caption: "Festival celebration with the team" },
+  
+];

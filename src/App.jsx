@@ -1,5 +1,11 @@
 import "./App.css";
+import { FaLinkedin, FaWhatsapp, FaGithub, FaPhoneAlt } from "react-icons/fa";
+import { SiGmail } from "react-icons/si";
 import resumeFile from "./assets/Arun_Java_Developer_Resume.pdf";
+import { useState, useEffect, useRef } from "react";
+import { galleryImages } from "./gallery";
+import { getIconFile } from "./icons";
+
 import {
   profile,
   skillGroups,
@@ -8,10 +14,10 @@ import {
   iconZoom,
   experience,
   achievements,
-  projects,
+  projects,  
   education,
 } from "./data";
-import { getIconFile } from "./icons";
+
 
 function Hero() {
   return (
@@ -37,41 +43,35 @@ function SkillItem({ name }) {
   const zoom = iconZoom[name] || 1;
 
   return (
-    <div style={{ width: 96, textAlign: "center" }}>
-      <div
-        style={{
-          width: 68,
-          height: 68,
-          margin: "0 auto 6px",
-          background: "#f1f5f9",
-          borderRadius: 14,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          overflow: "hidden",
-        }}
-      >
+    <div className="skill">
+      <div className="skill-icon-container">
         {customImg ? (
           <img
             src={customImg}
             alt={name}
             style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "contain",
-              padding: 4,
               transform: `scale(${zoom})`,
             }}
           />
         ) : icon ? (
-          <i className={icon} style={{ fontSize: 40 }}></i>
+          <i
+            className={icon}
+            style={{ fontSize: 40 }}
+          ></i>
         ) : (
-          <span style={{ fontWeight: 700, color: "#0f172a", fontSize: 24 }}>
+          <span
+            style={{
+              fontWeight: 700,
+              color: "#0f172a",
+              fontSize: 24,
+            }}
+          >
             {name[0]}
           </span>
         )}
       </div>
-      <span style={{ fontSize: "0.8rem", color: "#cbd5e1" }}>{name}</span>
+
+      <span>{name}</span>
     </div>
   );
 }
@@ -80,13 +80,18 @@ function Skills() {
   return (
     <section id="skills">
       <h2>Skills</h2>
+
       <div className="skills-scroll">
         {skillGroups.map((g) => (
           <div className="skill-group" key={g.group}>
             <h3>{g.group}</h3>
+
             <div className="skill-list">
               {g.items.map((item) => (
-                <SkillItem name={item} key={item} />
+                <SkillItem
+                  name={item}
+                  key={item}
+                />
               ))}
             </div>
           </div>
@@ -159,7 +164,81 @@ function Projects() {
     </section>
   );
 }
+function Gallery() {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const delayRef = useRef(3500); // wait before the next automatic slide
+  const total = galleryImages.length;
 
+  useEffect(() => {
+    if (paused || total < 2) return;
+    const wait = delayRef.current;
+    delayRef.current = 3500; // back to the normal speed after this wait
+    const id = setTimeout(() => setActive((a) => (a + 1) % total), wait);
+    return () => clearTimeout(id);
+  }, [active, paused, total]);
+
+  if (total === 0) return null;
+
+  // manual actions: change slide and give extra time before auto-play resumes
+  const goTo = (i) => {
+    delayRef.current = 7000;
+    setActive(i);
+  };
+  const next = () => goTo((active + 1) % total);
+  const prev = () => goTo((active - 1 + total) % total);
+
+  return (
+    <section id="gallery">
+      <h2>Beyond the Code</h2>
+      <p className="muted">Moments with the people I worked with.</p>
+
+      <div
+        className="stage"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+      >
+        {galleryImages.map((item, i) => {
+          let offset = i - active;
+          if (offset > total / 2) offset -= total;
+          if (offset < -total / 2) offset += total;
+          const abs = Math.abs(offset);
+
+          return (
+            <figure
+              key={item.id}
+              className={`slide ${abs === 0 ? "active" : ""}`}
+              onClick={() => goTo(i)}
+              style={{
+                transform: `translateX(calc(${offset} * var(--shift))) translateZ(${-abs * 120}px) rotateY(${offset * -35}deg) scale(${1 - abs * 0.1})`,
+                zIndex: 10 - abs,
+                opacity: abs > 2 ? 0 : 1 - abs * 0.2,
+                filter: abs === 0 ? "none" : "brightness(0.5) blur(1px)",
+                pointerEvents: abs > 2 ? "none" : "auto",
+              }}
+            >
+              <img src={item.src} alt="Team moment" />
+            </figure>
+          );
+        })}
+      </div>
+
+      <div className="gallery-controls">
+        <button onClick={prev} aria-label="Previous photo">‹</button>
+        <div className="dots">
+          {galleryImages.map((item, i) => (
+            <span
+              key={item.id}
+              className={i === active ? "dot on" : "dot"}
+              onClick={() => goTo(i)}
+            />
+          ))}
+        </div>
+        <button onClick={next} aria-label="Next photo">›</button>
+      </div>
+    </section>
+  );
+}
 function Education() {
   return (
     <section id="education">
@@ -174,21 +253,65 @@ function Education() {
 }
 
 function Contact() {
+  const links = [
+    {
+      name: "Call",
+      icon: <FaPhoneAlt />,
+      color: "#38bdf8",
+      href: `tel:${profile.phone}`,      
+      external: false,
+    },
+    {
+      name: "Gmail",
+      icon: <SiGmail />,
+      color: "#EA4335",
+      href: `mailto:${profile.email}`,      
+      external: false,
+    },
+    {
+      name: "LinkedIn",
+      icon: <FaLinkedin />,
+      color: "#0A66C2",
+      href: profile.linkedin,      
+      external: true,
+    },
+    profile.whatsapp && {
+      name: "WhatsApp",
+      icon: <FaWhatsapp />,
+      color: "#25D366",
+      href: `https://wa.me/${profile.whatsapp}`,      
+      external: true,
+    },
+    profile.github && {
+      name: "GitHub",
+      icon: <FaGithub />,
+      color: "#f1f5f9",
+      href: profile.github,
+      text: "See my code",
+      external: true,
+    },
+  ].filter(Boolean);
+
   return (
     <section id="contact">
       <h2>Contact</h2>
-      <p>
-        Email: <a href={`mailto:${profile.email}`}>{profile.email}</a>
-      </p>
-      <p>
-        <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-        {profile.github && (
-          <>
-            {" · "}
-            <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
-          </>
-        )}
-      </p>
+      <p className="muted">Open to Java backend opportunities in Bengaluru and Chennai.</p>
+      <div className="contact-grid">
+        {links.map((l) => (
+          <a
+            className="contact-card"
+            key={l.name}
+            href={l.href}
+            {...(l.external ? { target: "_blank", rel: "noreferrer" } : {})}
+          >
+            <span className="contact-icon" style={{ color: l.color }}>{l.icon}</span>
+            <span>
+              <strong>{l.name}</strong>
+              <small>{l.text}</small>
+            </span>
+          </a>
+        ))}
+      </div>
     </section>
   );
 }
@@ -214,6 +337,7 @@ export default function App() {
         <Experience />
         <Achievements />
         <Projects />
+        <Gallery />
         <Education />
         <Contact />
       </main>
