@@ -15,7 +15,7 @@ import {
   iconZoom,
   experience,
   achievements,
-  certificates,
+  certificates,  
   projects,
   education,
 } from "./data";
@@ -496,8 +496,8 @@ export default function App() {
         <Achievements />
         <Projects />
         <Certifications />
-        <Gallery />
         <Education />
+        <Gallery />        
         <Contact />
       </main>
     </>

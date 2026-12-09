@@ -72,7 +72,8 @@ main {
 }
 
 section {
-  padding: 56px 0;
+  padding: 60px 0;
+  scroll-margin-top: 60px
 }
 
 h2 {
@@ -709,7 +710,7 @@ h2 {
   }
 
   section {
-    scroll-margin-top: 70px;
+    scroll-margin-top: 60px;
   }
 
   /* keeps headings from hiding under the nav */
@@ -813,21 +814,18 @@ h2 {
   }
 
   .stage {
-    height: 290px;
+    height: 350px;
     --shift: 70vw;
     touch-action: pan-y;
     /* swipe sideways for photos, scroll up/down for the page */
   }
+  .slide img { object-fit: cover;border-radius: 22px; }
 
   .slide {
-    width: 74%;
+    width: 80%;
     height: 230px;
-    border-radius: 22px;
+    border-radius: 05px;
     box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
-  }
-
-  .slide img {
-    border-radius: 22px;
   }
 
     /* hide arrows and dots on phones, show the swipe hint instead */
@@ -842,11 +840,6 @@ h2 {
     animation: swipeNudge 1.8s ease-in-out infinite;
   }
 
-  /* gallery: show each photo completely */
-  .stage { height: 320px; }
-  .slide { height: 260px; }
-  .slide img { object-fit: contain; }
-
   /* Certificates */
   #certifications {
     padding-left: 10px;
@@ -854,7 +847,7 @@ h2 {
   }
 
   .cert-stage {
-    height: 300px;
+    height: 390px;
     --shift: 78vw;
     touch-action: pan-y;
   }
@@ -866,7 +859,8 @@ h2 {
   }
 
   .cert-slide img {
-    border-radius: 18px;
+    object-fit: cover;
+    border-radius: 05px;
   }
 
   .cert-badge {
