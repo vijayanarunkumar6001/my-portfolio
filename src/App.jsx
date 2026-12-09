@@ -5,6 +5,7 @@ import resumeFile from "./assets/Arun_Java_Developer_Resume.pdf";
 import { useState, useEffect, useRef } from "react";
 import { galleryImages } from "./gallery";
 import { getIconFile } from "./icons";
+import { getCertImage } from "./certificates";
 
 import {
   profile,
@@ -14,23 +15,29 @@ import {
   iconZoom,
   experience,
   achievements,
-  projects,  
+  certificates,
+  projects,
   education,
 } from "./data";
-
 
 function Hero() {
   return (
     <section className="hero">
-      <h1>Hi, I'm {profile.name}</h1>
-      <h2>{profile.title}</h2>
-      <p>{profile.intro}</p>
-      <p className="muted">📍 {profile.location}</p>
-      <div className="actions">
-        <a className="btn" href="#contact">Contact me</a>
-        <a className="btn outline" href={resumeFile} download="Arun_Java_Developer_Resume.pdf">
-          Download Resume
-        </a>
+      <div className="hero-text">
+        <h1>Hi, I'm {profile.name}</h1>
+        <h2>{profile.title}</h2>
+        <p>{profile.intro}</p>
+        <p className="muted">📍 {profile.location}</p>
+        <div className="actions">
+          <a className="btn" href="#contact">Contact me</a>
+          <a className="btn outline" href={resumeFile} download="Arun_Java_Developer_Resume.pdf">
+            Download Resume
+          </a>
+        </div>
+      </div>
+
+      <div className="hero-photo">
+        <img src="/ProfileCool.png" alt={profile.name} />
       </div>
     </section>
   );
@@ -46,31 +53,15 @@ function SkillItem({ name }) {
     <div className="skill">
       <div className="skill-icon-container">
         {customImg ? (
-          <img
-            src={customImg}
-            alt={name}
-            style={{
-              transform: `scale(${zoom})`,
-            }}
-          />
+          <img src={customImg} alt={name} style={{ transform: `scale(${zoom})` }} />
         ) : icon ? (
-          <i
-            className={icon}
-            style={{ fontSize: 40 }}
-          ></i>
+          <i className={icon} style={{ fontSize: 40 }}></i>
         ) : (
-          <span
-            style={{
-              fontWeight: 700,
-              color: "#0f172a",
-              fontSize: 24,
-            }}
-          >
+          <span style={{ fontWeight: 700, color: "#0f172a", fontSize: 24 }}>
             {name[0]}
           </span>
         )}
       </div>
-
       <span>{name}</span>
     </div>
   );
@@ -80,18 +71,13 @@ function Skills() {
   return (
     <section id="skills">
       <h2>Skills</h2>
-
       <div className="skills-scroll">
         {skillGroups.map((g) => (
           <div className="skill-group" key={g.group}>
             <h3>{g.group}</h3>
-
             <div className="skill-list">
               {g.items.map((item) => (
-                <SkillItem
-                  name={item}
-                  key={item}
-                />
+                <SkillItem name={item} key={item} />
               ))}
             </div>
           </div>
@@ -164,29 +150,140 @@ function Projects() {
     </section>
   );
 }
-function Gallery() {
+function Certifications() {
+  const items = certificates.filter((c) => getCertImage(c.file));
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const delayRef = useRef(3500); // wait before the next automatic slide
-  const total = galleryImages.length;
+  const delayRef = useRef(4500);
+  const touchX = useRef(null);
+  const total = items.length;
 
   useEffect(() => {
     if (paused || total < 2) return;
     const wait = delayRef.current;
-    delayRef.current = 3500; // back to the normal speed after this wait
+    delayRef.current = 4500;
     const id = setTimeout(() => setActive((a) => (a + 1) % total), wait);
     return () => clearTimeout(id);
   }, [active, paused, total]);
 
   if (total === 0) return null;
 
-  // manual actions: change slide and give extra time before auto-play resumes
+  const goTo = (i) => {
+    delayRef.current = 8000;
+    setActive(i);
+  };
+  const next = () => goTo((active + 1) % total);
+  const prev = () => goTo((active - 1 + total) % total);
+
+  const onTouchStart = (e) => {
+    touchX.current = e.touches[0].clientX;
+  };
+  const onTouchEnd = (e) => {
+    if (touchX.current === null) return;
+    const dx = e.changedTouches[0].clientX - touchX.current;
+    touchX.current = null;
+    if (Math.abs(dx) > 40) {
+      if (dx < 0) next();
+      else prev();
+    }
+  };
+
+  const openCert = (url) => {
+    if (url) window.open(url, "_blank", "noopener,noreferrer");
+  };
+
+  return (
+    <section id="certifications">
+      <h2>Certifications</h2>
+      <p className="muted">Tap the centered certificate to verify it on the official site.</p>
+
+      <div
+        className="cert-stage"
+        onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
+        onPointerLeave={() => setPaused(false)}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+      >
+        {items.map((c, i) => {
+          let offset = i - active;
+          if (offset > total / 2) offset -= total;
+          if (offset < -total / 2) offset += total;
+          const abs = Math.abs(offset);
+
+          return (
+            <figure
+              key={c.file}
+              className={`cert-slide ${abs === 0 ? "active" : ""}`}
+              onClick={() => (abs === 0 ? openCert(c.url) : goTo(i))}
+              style={{
+                transform: `translateX(calc(${offset} * var(--shift))) translateZ(${-abs * 130}px) rotateY(${offset * -35}deg) scale(${1 - abs * 0.1})`,
+                zIndex: 10 - abs,
+                opacity: abs > 2 ? 0 : 1 - abs * 0.2,
+                filter: abs === 0 ? "none" : "brightness(0.5) blur(1px)",
+                pointerEvents: abs > 2 ? "none" : "auto",
+              }}
+            >
+              <img src={getCertImage(c.file)} alt={c.title || "Certificate"} />
+              {abs === 0 && c.url && <span className="cert-badge">Verify ↗</span>}
+            </figure>
+          );
+        })}
+      </div>
+
+      {items[active].title && <p className="cert-title">{items[active].title}</p>}
+
+      <div className="gallery-controls">
+        <button onClick={prev} aria-label="Previous certificate">‹</button>
+        <div className="dots">
+          {items.map((c, i) => (
+            <span
+              key={c.file}
+              className={i === active ? "dot on" : "dot"}
+              onClick={() => goTo(i)}
+            />
+          ))}
+        </div>
+        <button onClick={next} aria-label="Next certificate">›</button>
+      </div>
+    </section>
+  );
+}
+
+function Gallery() {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const delayRef = useRef(3500);
+  const touchX = useRef(null);
+  const total = galleryImages.length;
+
+  useEffect(() => {
+    if (paused || total < 2) return;
+    const wait = delayRef.current;
+    delayRef.current = 3500;
+    const id = setTimeout(() => setActive((a) => (a + 1) % total), wait);
+    return () => clearTimeout(id);
+  }, [active, paused, total]);
+
+  if (total === 0) return null;
+
   const goTo = (i) => {
     delayRef.current = 7000;
     setActive(i);
   };
   const next = () => goTo((active + 1) % total);
   const prev = () => goTo((active - 1 + total) % total);
+  const onTouchStart = (e) => {
+    touchX.current = e.touches[0].clientX;
+  };
+  const onTouchEnd = (e) => {
+    if (touchX.current === null) return;
+    const dx = e.changedTouches[0].clientX - touchX.current;
+    touchX.current = null;
+    if (Math.abs(dx) > 40) {
+      if (dx < 0) next(); // swipe left shows the next photo
+      else prev();        // swipe right shows the previous photo
+    }
+  };
 
   return (
     <section id="gallery">
@@ -195,8 +292,10 @@ function Gallery() {
 
       <div
         className="stage"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
+        onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
+        onPointerLeave={() => setPaused(false)}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
       >
         {galleryImages.map((item, i) => {
           let offset = i - active;
@@ -239,6 +338,7 @@ function Gallery() {
     </section>
   );
 }
+
 function Education() {
   return (
     <section id="education">
@@ -255,31 +355,35 @@ function Education() {
 function Contact() {
   const links = [
     {
-      name: "Call",
+      name: "Let's Talk",
       icon: <FaPhoneAlt />,
       color: "#38bdf8",
-      href: `tel:${profile.phone}`,      
+      href: `tel:${profile.phone}`,
+      text: "Tap to connect for a quick call",
       external: false,
     },
     {
       name: "Gmail",
       icon: <SiGmail />,
       color: "#EA4335",
-      href: `mailto:${profile.email}`,      
+      href: `mailto:${profile.email}`,
+      text: "Drop your email.",
       external: false,
     },
     {
       name: "LinkedIn",
       icon: <FaLinkedin />,
       color: "#0A66C2",
-      href: profile.linkedin,      
+      href: profile.linkedin,
+      text: "Connect with me",
       external: true,
     },
     profile.whatsapp && {
       name: "WhatsApp",
       icon: <FaWhatsapp />,
       color: "#25D366",
-      href: `https://wa.me/${profile.whatsapp}`,      
+      href: `https://wa.me/${profile.whatsapp}`,
+      text: "Message me",
       external: true,
     },
     profile.github && {
@@ -317,26 +421,75 @@ function Contact() {
 }
 
 export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [photoOpen, setPhotoOpen] = useState(false);
+  const close = () => setMenuOpen(false);
+
+  // close the photo with the Esc key
+  useEffect(() => {
+    if (!photoOpen) return;
+    const onKey = (e) => e.key === "Escape" && setPhotoOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [photoOpen]);
+
   return (
     <>
       <nav>
         <div className="brand">
-          <img className="avatar" src="/profile.jpg" alt={profile.name} />
+          <button
+            className="avatar-btn"
+            onClick={() => setPhotoOpen(true)}
+            aria-label="View profile photo"
+          >
+            <img className="avatar" src="/profile.jpg" alt={profile.name} />
+          </button>
           <strong>{profile.name}</strong>
         </div>
-        <div className="nav-links">
-          <a href="#skills">Skills</a>
-          <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
+
+        <button
+          className={menuOpen ? "menu-btn open" : "menu-btn"}
+          onClick={() => setMenuOpen((o) => !o)}
+          aria-label="Toggle menu"
+          aria-expanded={menuOpen}
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div className={menuOpen ? "nav-links open" : "nav-links"}>
+          <a href="#skills" onClick={close}>Skills</a>
+          <a href="#experience" onClick={close}>Experience</a>
+          <a href="#projects" onClick={close}>Projects</a>
+          <a href="#certifications" onClick={close}>Certifications</a>
+          <a href="#gallery" onClick={close}>Gallery</a>
+          <a href="#contact" onClick={close}>Contact</a>
         </div>
       </nav>
+
+      {photoOpen && (
+        <div className="photo-overlay" onClick={() => setPhotoOpen(false)}>
+          <div className="photo-card" onClick={(e) => e.stopPropagation()}>
+            <img src="/profile.jpg" alt={profile.name} />
+            <button
+              className="photo-close"
+              onClick={() => setPhotoOpen(false)}
+              aria-label="Close photo"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
+
       <main>
         <Hero />
         <Skills />
         <Experience />
         <Achievements />
         <Projects />
+        <Certifications />
         <Gallery />
         <Education />
         <Contact />

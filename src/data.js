@@ -156,7 +156,25 @@ export const education = {
   year: "2022",
   score: "73%",
 };
-export const gallery = [
-  { file: "profile.jpg", caption: "Festival celebration with the team" },
-  
+
+export const certificates = [
+  {
+    file: "image1.jpg",
+    title: "Java (Basic) Certificate",
+    url: "https://www.hackerrank.com/certificates/1717bc30669e",
+  },
+  {
+    file: "image2.jpg",
+    title: "Java Programming",
+    url: "https://www.mygreatlearning.com/certificate/LKIOCWTR?referrer_code=GL98GIETDL9Z4",
+  },
+  {
+    file: "image3.png",
+    title: "Java Introduction",
+    url: "https://www.learntube.ai/share-certificate/mskill/JAV1932022314111",
+  },
+   {
+    file: "image4.jpg",
+    title: "Microsoft AI Community Day",
+  },
 ];
