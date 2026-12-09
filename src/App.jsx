@@ -229,6 +229,7 @@ function Certifications() {
           );
         })}
       </div>
+      <p className="swipe-hint">‹ &nbsp;Swipe&nbsp; ›</p>
 
       {items[active].title && <p className="cert-title">{items[active].title}</p>}
 
@@ -246,6 +247,7 @@ function Certifications() {
         <button onClick={next} aria-label="Next certificate">›</button>
       </div>
     </section>
+    
   );
 }
 
@@ -335,6 +337,7 @@ function Gallery() {
         </div>
         <button onClick={next} aria-label="Next photo">›</button>
       </div>
+      <p className="swipe-hint">‹ &nbsp;Swipe&nbsp; ›</p>
     </section>
   );
 }
@@ -425,12 +428,15 @@ export default function App() {
   const [photoOpen, setPhotoOpen] = useState(false);
   const close = () => setMenuOpen(false);
 
-  // close the photo with the Esc key
   useEffect(() => {
     if (!photoOpen) return;
     const onKey = (e) => e.key === "Escape" && setPhotoOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
   }, [photoOpen]);
 
   return (
