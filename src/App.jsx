@@ -6,6 +6,7 @@ import { useState, useEffect, useRef } from "react";
 import { galleryImages } from "./gallery";
 import { getIconFile } from "./icons";
 import { getCertImage } from "./certificates";
+import { Analytics } from "@vercel/analytics/react";
 
 import {
   profile,
@@ -15,7 +16,7 @@ import {
   iconZoom,
   experience,
   achievements,
-  certificates,  
+  certificates,
   projects,
   education,
 } from "./data";
@@ -247,7 +248,7 @@ function Certifications() {
         <button onClick={next} aria-label="Next certificate">›</button>
       </div>
     </section>
-    
+
   );
 }
 
@@ -497,9 +498,10 @@ export default function App() {
         <Projects />
         <Certifications />
         <Education />
-        <Gallery />        
+        <Gallery />
         <Contact />
       </main>
+      <Analytics />
     </>
   );
 }
