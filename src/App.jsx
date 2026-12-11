@@ -27,7 +27,10 @@ function Hero() {
       <div className="hero-text">
         <h1>Hi, I'm {profile.name}</h1>
         <h2>{profile.title}</h2>
-        <p>{profile.intro}</p>
+        <div className="hero-photo-float" aria-hidden="true">
+          <img src="/ProfileCool.png" alt="" />
+        </div>
+        <p className="hero-intro">{profile.intro}</p>
         <p className="muted">📍 {profile.location}</p>
         <div className="actions">
           <a className="btn" href="#contact">Contact me</a>

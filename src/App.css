@@ -88,16 +88,16 @@ h2 {
 /* =========================================================
    HERO
    ========================================================= */
-/* =========================================================
-   HERO
-   ========================================================= */
 .hero {
   padding-top: 20px;
   display: grid;
   grid-template-columns: 1fr 420px;
   gap: 40px;
   align-items: center;
-  /* text stays centered next to the taller photo */
+}
+
+.hero-photo-float {
+  display: none;
 }
 
 .hero h1 {
@@ -112,6 +112,7 @@ h2 {
 .hero p {
   margin: 16px 0 24px;
   max-width: 1200px;
+  
 }
 
 .btn {
@@ -149,8 +150,9 @@ h2 {
   width: 100%;
   height: 122%;
   object-fit: contain;
-  /* the whole person is shown, nothing is cropped */
   object-position: center bottom;
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
 }
 
 /* =========================================================
@@ -615,11 +617,22 @@ h2 {
   }
 }
 
-.swipe-hint { display: none; }
-@keyframes swipeNudge {
-  0%, 100% { transform: translateX(-6px); }
-  50%      { transform: translateX(6px); }
+.swipe-hint {
+  display: none;
 }
+
+@keyframes swipeNudge {
+
+  0%,
+  100% {
+    transform: translateX(-6px);
+  }
+
+  50% {
+    transform: translateX(6px);
+  }
+}
+
 /* =========================================================
    PHONES / SMALL SCREENS  (keep this block LAST in the file)
    ========================================================= */
@@ -716,54 +729,129 @@ h2 {
   /* keeps headings from hiding under the nav */
 
   /* Image */
+  /* hero: photo floats right, the text wraps around it */
   .hero {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    display: block;
     padding-top: 40px;
-    justify-items: center;
+    padding-bottom: 20px;
     text-align: left;
   }
 
   .hero-photo {
-    order: -1;
-    width: 100%;
-    height: 250px;
-    min-height: 0;
+    display: none;
   }
 
-  .hero .actions {
-    justify-content: left;
+  .hero-text::after {
+    content: "";
+    display: block;
+    clear: both;
   }
 
-  .hero p {
-    margin-left: auto;
-    margin-right: auto;
+  .hero-photo-float {
+    display: block;
+    float: right;
+    width: 40%;
   }
 
-  .hero-photo img {
+  .hero-photo-float img {
     width: 100%;
     height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    display: block;
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  }
+
+  .hero-intro {
+    margin-left: 0;
+    margin-right: 0;
+    text-align:left;  
+  }
+
+  .hero .muted {
+    margin-left: 0;
+    margin-right: 0;
+    text-align: left;
+  }
+
+  .hero .muted {
+    margin-top: 16px;
+    margin-bottom: 10px;
   }
 
   .hero .actions {
-    justify-content: center;
+    justify-content: flex-start;
   }
 
-  .hero p {
-    margin-left: auto;
-    margin-right: auto;
+  /* gallery */
+  #gallery {
+    padding-left: 10px;
+    padding-right: 10px;
   }
 
+  .stage {
+    height: 350px;
+    --shift: 70vw;
+    touch-action: pan-y;
+    /* swipe sideways for photos, scroll up/down for the page */
+  }
+
+  .slide img {
+    object-fit: cover;
+    border-radius: 22px;
+  }
+
+  .slide {
+    width: 80%;
+    height: 230px;
+    border-radius: 05px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  /* hide arrows and dots on phones, show the swipe hint instead */
+  .gallery-controls {
+    display: none;
+  }
+
+  .swipe-hint {
+    display: block;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin-top: 14px;
+    animation: swipeNudge 1.8s ease-in-out infinite;
+  }
 
   /* Certificates */
+  #certifications {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
   .cert-stage {
-    height: 440px;
-    --shift: 290px;
+    height: 390px;
+    --shift: 78vw;
+    touch-action: pan-y;
   }
 
   .cert-slide {
-    width: 480px;
-    height: 340px;
+    width: 84%;
+    height: 240px;
+    border-radius: 18px;
+  }
+
+  .cert-slide img {
+    object-fit: cover;
+    border-radius: 05px;
+  }
+
+  .cert-badge {
+    right: 10px;
+    bottom: 10px;
+    padding: 5px 12px;
+    font-size: 0.78rem;
   }
 }
 
@@ -819,7 +907,11 @@ h2 {
     touch-action: pan-y;
     /* swipe sideways for photos, scroll up/down for the page */
   }
-  .slide img { object-fit: cover;border-radius: 22px; }
+
+  .slide img {
+    object-fit: cover;
+    border-radius: 22px;
+  }
 
   .slide {
     width: 80%;
@@ -828,8 +920,11 @@ h2 {
     box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
   }
 
-    /* hide arrows and dots on phones, show the swipe hint instead */
-  .gallery-controls { display: none; }
+  /* hide arrows and dots on phones, show the swipe hint instead */
+  .gallery-controls {
+    display: none;
+  }
+
   .swipe-hint {
     display: block;
     text-align: center;
